@@ -1,20 +1,102 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:coursework_26.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="coursework_26.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="coursework_26">
+<Window
+x:Class="coursework_26.Views.MainWindow"
+xmlns="https://github.com/avaloniaui"
+xmlns:coursework_26="using:coursework_26"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+xmlns:vm="using:coursework_26.ViewModels"
+Title="coursework_26"
+Width="400"
+Height="500"
+d:DesignHeight="500"
+d:DesignWidth="400"
+x:DataType="vm:MainWindowViewModel"
+Background="{DynamicResource Surface}"
+Icon="/Assets/avalonia-logo.ico"
+Name="RootWindow"
+mc:Ignorable="d">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="Primary" Color="#d2bcfd" />
+        <SolidColorBrush x:Key="OnPrimary" Color="#38265c" />
+        <SolidColorBrush x:Key="Tertiary" Color="#f0b7c6" />
+        <SolidColorBrush x:Key="OnTertiary" Color="#4a2530" />
+        <SolidColorBrush x:Key="Surface" Color="#151218" />
+        <SolidColorBrush x:Key="Surface Bright" Color="#3b383e" />
+        <SolidColorBrush x:Key="Secondary" Color="#cdc2db" />
+        <SolidColorBrush x:Key="OnSecondary" Color="#342d40" />
+    </Window.Resources>
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
+        <vm:MainWindowViewModel />
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Grid Margin="20" RowDefinitions="*, Auto">
+        <ItemsControl Grid.Row="0" ItemsSource="{Binding Tiles}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="4" Rows="4" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:TileViewModel">
+                    <Button
+                    Content="{Binding displayText}"
+                    Classes.empty="{Binding isEmpty}"
+                    Command="{Binding #RootWindow.((vm:MainWindowViewModel)DataContext).MoveTile}"
+                    CommandParameter="{Binding}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontSize="24"
+                    FontWeight="Bold"
+                    Margin="5"
+                    CornerRadius="3">
+                        <Button.Styles>
+                            <Style Selector="Button">
+                                <Setter Property="Background" Value="{DynamicResource Primary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnPrimary}" />
+                            </Style>
+                            <Style Selector="Button.empty">
+                                <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
+                                <Setter Property="IsHitTestVisible" Value="False" />
+                            </Style>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Primary}" />
+                            </Style>
+                            <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource OnSecondary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20" Margin="0,20,0,0">
+            <Button
+            Grid.Row="1"
+            Padding="10,5"
+            HorizontalAlignment="Center"
+            Command="{Binding GenerateNewBoard}"
+            Content="Generate a new one puzzle" />
+            <Button
+            Grid.Row="1"
+            Padding="10,5"
+            HorizontalAlignment="Center"
+            Command="{Binding StartAStarSolverCommand}"
+            Content="Solve it with A*" />
+            <Button
+            Grid.Row="1"
+            Padding="10,5"
+            HorizontalAlignment="Center"
+            Command="{Binding StartIDAStarSolverCommand}"
+            Content="Solve it with IDA*" />
+        </StackPanel>
+    </Grid>
 
 </Window>
