@@ -1,9 +1,7 @@
 using coursework_26.Models;
 using coursework_26.Interfaces;
-using Avalonia.Controls;
 using System.Collections.Generic;
-using Avalonia.OpenGL;
-using System.ComponentModel.DataAnnotations;
+using System;
 
 class IDAStarSolver : ISolver
 {
@@ -35,6 +33,7 @@ class IDAStarSolver : ISolver
             }
 
             threshold = temp;
+            Console.WriteLine($"Current threshold is {threshold}");
         }
     }
 
@@ -56,9 +55,11 @@ class IDAStarSolver : ISolver
 
         int min = int.MaxValue;
 
+        PuzzleState? previousNode = path.Count > 1 ? path[^2] : null;
+
         foreach (PuzzleState neighborNode in node.GetNeighbors())
         {
-            if (path.Contains(neighborNode))
+            if (previousNode != null && neighborNode.Equals(previousNode))
             {
                 continue;
             }

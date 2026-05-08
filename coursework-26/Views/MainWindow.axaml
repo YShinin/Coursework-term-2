@@ -53,23 +53,28 @@ mc:Ignorable="d">
                     FontSize="24"
                     FontWeight="Bold"
                     Margin="5"
+                    BorderThickness="5"
                     CornerRadius="3">
                         <Button.Styles>
                             <Style Selector="Button">
                                 <Setter Property="Background" Value="{DynamicResource Primary}" />
                                 <Setter Property="Foreground" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
                             </Style>
                             <Style Selector="Button.empty">
                                 <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
                                 <Setter Property="IsHitTestVisible" Value="False" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
                             </Style>
                             <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                                <Setter Property="Background" Value="{DynamicResource OnPrimary}" />
-                                <Setter Property="Foreground" Value="{DynamicResource Primary}" />
+                                <Setter Property="Background" Value="{DynamicResource Primary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource OnPrimary}" />
                             </Style>
                             <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
-                                <Setter Property="Background" Value="{DynamicResource OnSecondary}" />
-                                <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+                                <Setter Property="Background" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Primary}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource OnPrimary}" />
                             </Style>
                         </Button.Styles>
                     </Button>
@@ -83,19 +88,87 @@ mc:Ignorable="d">
             Padding="10,5"
             HorizontalAlignment="Center"
             Command="{Binding GenerateNewBoard}"
-            Content="Generate a new one puzzle" />
+            BorderThickness="3"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+            Content="Generate a new one puzzle" >
+                        <Button.Styles>
+                            <Style Selector="Button">
+                                <Setter Property="Background" Value="{DynamicResource Secondary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnSecondary}" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
+                            </Style>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource Secondary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnSecondary}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource OnSecondary}" />
+                            </Style>
+                            <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource OnSecondary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource OnSecondary}" />
+                            </Style>
+                        </Button.Styles>
+    </Button>
             <Button
             Grid.Row="1"
             Padding="10,5"
             HorizontalAlignment="Center"
             Command="{Binding StartAStarSolverCommand}"
-            Content="Solve it with A*" />
+            Content="Solve it with A*">
+                        <Button.Styles>
+                            <Style Selector="Button">
+                                <Setter Property="Background" Value="{DynamicResource Primary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
+                            </Style>
+                            <Style Selector="Button.empty">
+                                <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
+                                <Setter Property="IsHitTestVisible" Value="False" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
+                            </Style>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource Primary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource OnPrimary}" />
+                            </Style>
+                            <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Primary}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource OnPrimary}" />
+                            </Style>
+                        </Button.Styles>
+                        </Button>
             <Button
             Grid.Row="1"
             Padding="10,5"
             HorizontalAlignment="Center"
             Command="{Binding StartIDAStarSolverCommand}"
-            Content="Solve it with IDA*" />
+            Content="Solve it with IDA*">
+                        <Button.Styles>
+                            <Style Selector="Button">
+                                <Setter Property="Background" Value="{DynamicResource Primary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
+                            </Style>
+                            <Style Selector="Button.empty">
+                                <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
+                                <Setter Property="IsHitTestVisible" Value="False" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
+                            </Style>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource Primary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource OnPrimary}" />
+                            </Style>
+                            <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource OnPrimary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Primary}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource OnPrimary}" />
+                            </Style>
+                        </Button.Styles>
+                        </Button>
         </StackPanel>
     </Grid>
 

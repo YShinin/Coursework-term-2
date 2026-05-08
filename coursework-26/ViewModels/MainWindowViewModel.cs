@@ -58,7 +58,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private async Task StartAStarSolver()
     {
         Console.WriteLine("A* started");
-        await this.StartISolver(new AStarSolver(new ManhattanDistance()));
+        await this.StartISolver(new AStarSolver(new LinearConflict()));
         Console.WriteLine("A* finished");
     }
 
@@ -66,7 +66,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private async Task StartIDAStarSolver()
     {
         Console.WriteLine("IDA* started");
-        await this.StartISolver(new IDAStarSolver(new ManhattanDistance()));
+        await this.StartISolver(new IDAStarSolver(new LinearConflict()));
         Console.WriteLine("IDA* finished");
     }
     private async Task StartISolver(ISolver solver)

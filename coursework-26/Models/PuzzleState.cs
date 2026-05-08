@@ -97,22 +97,34 @@ public class PuzzleState
     public override bool Equals(object obj)
     {
 
-        if (obj == null || GetType() != obj.GetType())
+        if (obj == null || obj is not PuzzleState other)
         {
             return false;
         }
 
-        if (obj is PuzzleState other && this.numericView == other.numericView)
+        for (int i = 0; i < 16; i++)
         {
-            return true;
+            if (this.numericView[i] != other.numericView[i])
+            {
+                return false;
+            }
         }
 
-        return false;
+        return true;
     }
 
     // override object.GetHashCode
     public override int GetHashCode()
     {
-        return HashCode.Combine(numericView);
+        unchecked
+        {
+            int hash = 17;
+            for (int i = 0; i < 16; i++)
+            {
+                hash = hash * 31 + this.numericView[i];
+            }
+
+            return hash;
+        }
     }
 }

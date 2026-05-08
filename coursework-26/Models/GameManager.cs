@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace coursework_26.Models;
@@ -82,5 +83,46 @@ public class GameManager
         }
 
         return false;
+    }
+
+public bool TryLoadCustomState(byte[] newBoard, out string errorMessage)
+    {
+        errorMessage = string.Empty;
+
+        // 1. Проверка длины
+        if (newBoard.Length != 16)
+        {
+            errorMessage = "Должно быть ровно 16 чисел.";
+            return false;
+        }
+
+        // 2. Проверка диапазона и уникальности
+        var seen = new HashSet<int>();
+        foreach (int num in newBoard)
+        {
+            if (num < 0 || num > 15)
+            {
+                errorMessage = $"Число {num} вне диапазона (от 0 до 15).";
+                return false;
+            }
+            if (!seen.Add(num))
+            {
+                errorMessage = $"Обнаружен дубликат числа {num}.";
+                return false;
+            }
+        }
+        
+        PuzzleState newState = new PuzzleState(newBoard, (byte)Array.IndexOf(newBoard, (byte)0));
+
+        // 3. Проверка математической решаемости
+        if (!IsSolvable(newState))
+        {
+            errorMessage = "Эта комбинация математически нерешаема.";
+            return false;
+        }
+
+        // Если всё отлично — применяем состояние
+        CurrentState = newState;
+        return true;
     }
 }
