@@ -21,6 +21,11 @@ public class GameManager
         return CurrentState;
     }
 
+    public void LoadNewState(PuzzleState state)
+    {
+        this.CurrentState = state;
+    }
+
     public bool IsSolvable(PuzzleState board)
     {
         int inversionsCount = this.GetInversionCount(board);
@@ -85,43 +90,39 @@ public class GameManager
         return false;
     }
 
-public bool TryLoadCustomState(byte[] newBoard, out string errorMessage)
+    public bool TryLoadCustomState(byte[] newBoard, out string errorMessage)
     {
         errorMessage = string.Empty;
 
-        // 1. Проверка длины
         if (newBoard.Length != 16)
         {
-            errorMessage = "Должно быть ровно 16 чисел.";
+            errorMessage = "There must be 16 numbers.";
             return false;
         }
 
-        // 2. Проверка диапазона и уникальности
         var seen = new HashSet<int>();
         foreach (int num in newBoard)
         {
             if (num < 0 || num > 15)
             {
-                errorMessage = $"Число {num} вне диапазона (от 0 до 15).";
+                errorMessage = $"Number {num} is out of range (from 0 to 15).";
                 return false;
             }
             if (!seen.Add(num))
             {
-                errorMessage = $"Обнаружен дубликат числа {num}.";
+                errorMessage = $"Duplicate found: {num}.";
                 return false;
             }
         }
-        
+
         PuzzleState newState = new PuzzleState(newBoard, (byte)Array.IndexOf(newBoard, (byte)0));
 
-        // 3. Проверка математической решаемости
         if (!IsSolvable(newState))
         {
-            errorMessage = "Эта комбинация математически нерешаема.";
+            errorMessage = "This combination is not solvable.";
             return false;
         }
 
-        // Если всё отлично — применяем состояние
         CurrentState = newState;
         return true;
     }

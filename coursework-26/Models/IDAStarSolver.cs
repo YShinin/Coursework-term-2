@@ -33,7 +33,6 @@ class IDAStarSolver : ISolver
             }
 
             threshold = temp;
-            Console.WriteLine($"Current threshold is {threshold}");
         }
     }
 

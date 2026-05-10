@@ -9,7 +9,52 @@
         <local:ViewLocator/>
     </Application.DataTemplates>
   
+    <Application.Resources>
+        <SolidColorBrush x:Key="Primary" Color="#bac3ff" />
+        <SolidColorBrush x:Key="OnPrimary" Color="#222c61" />
+        <SolidColorBrush x:Key="Secondary" Color="#c3c5dd" />
+        <SolidColorBrush x:Key="OnSecondary" Color="#2c2f42" />
+        <SolidColorBrush x:Key="Tertiary" Color="#e5bad8" />
+        <SolidColorBrush x:Key="OnTertiary" Color="#44263e" />
+        <SolidColorBrush x:Key="Surface" Color="#121318" />
+        <SolidColorBrush x:Key="Surface Conatiner Low" Color="#1b1b21" />
+        <SolidColorBrush x:Key="Surface Bright" Color="#39393f" />
+        <SolidColorBrush x:Key="OnSurface" Color="#e4e1e9" />
+        <SolidColorBrush x:Key="Error" Color="#ffb4ab" />
+        <SolidColorBrush x:Key="OnError" Color="#690005" />
+    </Application.Resources>
+
     <Application.Styles>
+        <Style Selector="RadioButton.tab">
+            
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+            <Setter Property="Padding" Value="15,8" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="5">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="RadioButton.tab:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
+            <Setter Property="Foreground" Value="White" /> </Style>
+
+        <Style Selector="RadioButton.tab:checked">
+            <Setter Property="Background" Value="{DynamicResource Primary}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimary}" />
+            <Setter Property="FontWeight" Value="Bold" /> 
+        </Style>
+
         <FluentTheme />
     </Application.Styles>
 </Application>

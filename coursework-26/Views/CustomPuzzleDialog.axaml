@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="coursework_26.Views.CustomPuzzleDialog"
+        Title="Enter custom position" 
+        Width="400" Height="220"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Surface}">
+
+    <StackPanel Margin="20" Spacing="15">
+        <TextBlock Text="Enter 16 numbers, use space as separator:" 
+                    FontWeight="Bold"
+                   Foreground="{DynamicResource Secondary}" />
+
+        <TextBox x:Name="InputTextBox" 
+                 Height="60"
+                 TextWrapping="Wrap"
+                 Watermark="For instanse: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 0" />
+
+        <TextBlock x:Name="ErrorTextBlock" 
+                   Foreground="{DynamicResource Error}" 
+                   FontWeight="Bold"
+                   TextWrapping="Wrap" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="Cancel" Click="Cancel_Click" Padding="15,5" >
+                <Button.Styles>
+                    <Style Selector="Button">
+                        <Setter Property="BorderThickness" Value="2" />
+
+                        <Setter Property="Background" Value="{DynamicResource Surface Conatiner Low}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+                        <Setter Property="BorderBrush" Value="Transparent" />
+                    </Style>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                    </Style>
+                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                    </Style>
+                </Button.Styles>
+            </Button>
+
+            <Button Content="Load" Click="Apply_Click" Padding="15,5" >
+                <Button.Styles>
+                    <Style Selector="Button">
+                        <Setter Property="BorderThickness" Value="2" />
+
+                        <Setter Property="Background" Value="{DynamicResource Secondary}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSecondary}" />
+                        <Setter Property="BorderBrush" Value="Transparent" />
+                    </Style>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource Secondary}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSecondary}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                    </Style>
+                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource OnSecondary}" />
+                        <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                    </Style>
+                </Button.Styles>
+            </Button>
+        </StackPanel>
+    </StackPanel>
+</Window>

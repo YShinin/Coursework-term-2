@@ -1,0 +1,137 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="coursework_26.Views.SolverDialog"
+        Title="Solver settings" 
+        Width="350" Height="400"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Surface}">
+
+    <StackPanel Margin="20" Spacing="15">
+
+        <TextBlock Text="Choose an algorithm" 
+                    HorizontalAlignment="Center"
+                   Foreground="{DynamicResource Secondary}" 
+                   FontSize="24"
+                   FontWeight="Bold"/>
+
+        <Border Background="{DynamicResource Surface Conatiner Low}" 
+                CornerRadius="5" 
+                Padding="2"
+                Margin="0,5,0,10">
+                
+            <UniformGrid Columns="2">
+                <RadioButton x:Name="RbAStar" 
+                            Classes="tab" 
+                            Content="A*" 
+                            IsChecked="True"/>
+                            
+                <RadioButton x:Name="RbIdaStar" 
+                            Classes="tab" 
+                            Content="IDA*"/>
+            </UniformGrid>
+        </Border>
+
+        <Grid 
+            x:Name="ControlButtonsPanel" 
+            ColumnDefinitions="*,*">
+
+            <Button Content="Cancel" 
+                Grid.Column="0"
+                Click="Cancel_Click" 
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Margin="10,0,10,0"
+                Padding="15,5" >
+                <Button.Styles>
+                    <Style Selector="Button">
+                        <Setter Property="BorderThickness" Value="2" />
+
+                        <Setter Property="Background" Value="{DynamicResource Surface Conatiner Low}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+                        <Setter Property="BorderBrush" Value="Transparent" />
+                    </Style>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                    </Style>
+                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource Surface Bright}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                    </Style>
+                </Button.Styles>
+            </Button>
+
+            <Button x:Name="RunButton" 
+                Grid.Column="1"
+                Content="Run" 
+                Click="Run_Click" 
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Margin="10,0,10,0"
+                Padding="15,5" 
+            >
+                <Button.Styles>
+                    <Style Selector="Button">
+                        <Setter Property="BorderThickness" Value="2" />
+
+                        <Setter Property="Background" Value="{DynamicResource Secondary}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSecondary}" />
+                        <Setter Property="BorderBrush" Value="Transparent" />
+                    </Style>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource Secondary}" />
+                        <Setter Property="Foreground" Value="{DynamicResource OnSecondary}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                    </Style>
+                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource OnSecondary}" />
+                        <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                    </Style>
+                </Button.Styles>
+            </Button>
+        </Grid>
+
+        <TextBlock 
+            x:Name="LoadingText" 
+            Text="Algorithm in progress, wait please.." 
+            Foreground="{DynamicResource Tertiary}" 
+            IsVisible="False" 
+            FontSize="18"
+            FontWeight="Bold"/>
+
+        <Separator x:Name="ResultsSeparator" IsVisible="False" Background="{DynamicResource Surface Bright}"/>
+
+        <StackPanel x:Name="ResultsPanel" IsVisible="False" Spacing="10">
+            <StackPanel.Styles>
+                <Style Selector="Button">
+                    <Setter Property="BorderThickness" Value="3" />
+
+                    <Setter Property="Background" Value="{DynamicResource Secondary}" />
+                    <Setter Property="Foreground" Value="{DynamicResource OnSecondary}" />
+                    <Setter Property="BorderBrush" Value="Transparent" />
+                </Style>
+                <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource Secondary}" />
+                    <Setter Property="Foreground" Value="{DynamicResource OnSecondary}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                </Style>
+                <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource OnSecondary}" />
+                    <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource OnTertiary}" />
+                </Style>
+            </StackPanel.Styles>
+            
+            <TextBlock Text="Results" FontWeight="Bold" HorizontalAlignment="Center" FontSize="18" Foreground="{DynamicResource Secondary}"/>
+            <TextBlock x:Name="TimeText" Text="Время: " />
+            <TextBlock x:Name="StepsText" Text="Шагов: " />
+
+            <Button Content="Save path as .txt" Click="SaveToFile_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,10,0,0"/>
+            <Button Content="Visualize" Click="Visualize_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+        </StackPanel>
+    </StackPanel>
+</Window>
