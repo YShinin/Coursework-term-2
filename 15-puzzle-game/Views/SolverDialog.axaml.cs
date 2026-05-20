@@ -57,7 +57,7 @@ public partial class SolverDialog : Window
         }
         else
         {
-            TimeText.Text = "Решение не найдено!";
+            TimeText.Text = "Couldn`t find the solution";
             StepsText.Text = "";
             ResultsPanel.IsVisible = true;
             ResultsSeparator.IsVisible = true;
